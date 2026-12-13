@@ -29,6 +29,10 @@ npm test
 
 checks the pricing rules, including that the wireframe's sample plan adds up to UGX 16,995,000.
 
+GitHub runs the same tests, plus both builds, on every pull request and every push to `main`
+(`.github/workflows/ci.yml`). A red cross on a pull request means something broke; open
+"Details" to see which test or build failed.
+
 ## Two front ends, one API
 
 | | Phone app | Website |

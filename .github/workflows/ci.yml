@@ -1,0 +1,30 @@
+name: Checks
+
+# Runs the tests and both builds on every pull request and on every push to main,
+# so a change that breaks pricing, the budget maths, the API or a build is caught
+# before it reaches Netlify.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests
+        run: npm test
+      - name: Build the app
+        run: npm run build
+      - name: Build the website
+        run: npm run build:site
